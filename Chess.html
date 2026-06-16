@@ -128,14 +128,90 @@
   .signature .sig-badge b{color:#fff; letter-spacing:1.5px;}
   .signature .note{margin-top:10px; color:var(--ink-soft); font-size:12px;}
 
+  /* ===== Greeting badge (top of app) ===== */
+  .greeting{margin:14px auto 0; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    background:var(--brown); color:var(--bg); padding:8px 16px; border-radius:999px; font-size:14px; font-weight:600;
+    box-shadow:var(--shadow); transition:background .15s; border:none;}
+  .greeting:hover{background:var(--brown-hover);}
+  .greeting .pawn{color:var(--gold-soft); font-size:15px;}
+  .greeting .edit{opacity:.55; font-size:12px; margin-left:2px;}
+  .greeting:hover .edit{opacity:1;}
+
+  /* ===== Welcome screen ===== */
+  .welcome{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; overflow:hidden;
+    background:radial-gradient(120% 120% at 50% 0%, #FBF5E9 0%, #F3E9D8 45%, #E9DAC0 100%);}
+  .welcome::before{content:""; position:absolute; inset:0; opacity:.05; pointer-events:none;
+    background-image:repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%); background-size:70px 70px;}
+  .welcome.hide{opacity:0; transform:scale(1.02); transition:opacity .4s ease, transform .4s ease;}
+  .welcome-inner{position:relative; text-align:center; max-width:580px; width:100%; animation:rise .6s cubic-bezier(.2,.7,.2,1);}
+  @keyframes rise{from{opacity:0; transform:translateY(26px)} to{opacity:1; transform:translateY(0)}}
+
+  .kings-stage{position:relative; display:flex; align-items:flex-end; justify-content:center; gap:54px; height:210px; margin-bottom:4px;}
+  .king-wrap{position:relative; width:150px; height:188px; display:flex; align-items:flex-end; justify-content:center;}
+  .king-wrap svg{width:100%; height:100%; display:block;}
+  .king-wrap.white{animation:bob 3.4s ease-in-out infinite;}
+  .king-wrap.black{animation:bob 3.4s ease-in-out infinite; animation-delay:-1.7s;}
+  .king-wrap.white svg{filter:drop-shadow(0 8px 10px rgba(59,42,30,.35));}
+  .king-wrap.black svg{filter:drop-shadow(0 0 2px rgba(255,255,255,.6)) drop-shadow(0 8px 10px rgba(59,42,30,.4));}
+  @keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)}}
+  .king-wrap::before{content:""; position:absolute; bottom:6px; left:50%; transform:translateX(-50%); z-index:-1;
+    width:125%; height:135%; border-radius:50%;
+    background:radial-gradient(closest-side, rgba(176,122,44,.32), transparent 70%); animation:pulse 3.4s ease-in-out infinite;}
+  .king-wrap.black::before{animation-delay:-1.7s;}
+  @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
+  .king-wrap::after{content:""; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%);
+    width:76%; height:15px; border-radius:50%; background:rgba(59,42,30,.22); filter:blur(3px);}
+  .spark{position:absolute; top:36%; left:50%; transform:translate(-50%,-50%); font-size:30px; color:var(--gold);
+    text-shadow:0 0 14px rgba(176,122,44,.6); animation:twinkle 2.4s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.35; transform:translate(-50%,-50%) scale(.85) rotate(0deg)} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.15) rotate(90deg)}}
+
+  .stage-floor{width:300px; max-width:78%; height:16px; margin:0 auto 24px; border-radius:4px;
+    background:repeating-linear-gradient(90deg, var(--dark-sq) 0 30px, var(--light-sq) 30px 60px);
+    box-shadow:0 8px 18px rgba(59,42,30,.18);
+    -webkit-mask:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+            mask:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);}
+
+  .w-title{font-family:Georgia,serif; font-weight:600; font-size:clamp(30px,5vw,44px); margin:4px 0 8px; color:var(--ink); letter-spacing:.5px;}
+  .w-tag{color:var(--ink-soft); font-size:16px; margin:0 auto 26px; max-width:430px; line-height:1.55;}
+  .w-form{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:450px; margin:0 auto;}
+  .w-input{flex:1; min-width:210px; font-family:inherit; font-size:16px; padding:13px 16px; border-radius:12px;
+    border:2px solid var(--line); background:#fff; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s;}
+  .w-input:focus{border-color:var(--gold); box-shadow:0 0 0 4px rgba(176,122,44,.15);}
+  .w-input.err{border-color:var(--error); box-shadow:0 0 0 4px rgba(155,74,47,.15);}
+  .w-btn{font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; padding:13px 22px; border-radius:12px;
+    border:2px solid var(--brown); background:var(--brown); color:var(--bg); transition:background .15s, transform .1s; white-space:nowrap;}
+  .w-btn:hover{background:var(--brown-hover);} .w-btn:active{transform:translateY(1px);}
+  .w-btn:focus-visible,.w-input:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  .w-hint{color:var(--ink-soft); font-size:12.5px; margin-top:14px;}
+  @media (max-width:520px){ .kings-stage{gap:28px; height:168px;} .king-wrap{width:110px; height:148px;} }
+
   @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
 </style>
 </head>
 <body>
+  <div id="welcome" class="welcome" style="display:none;">
+    <div class="welcome-inner">
+      <div class="kings-stage">
+        <div class="king-wrap white" id="kingWhite"></div>
+        <div class="spark">✦</div>
+        <div class="king-wrap black" id="kingBlack"></div>
+      </div>
+      <div class="stage-floor"></div>
+      <h1 class="w-title">Welcome, Challenger</h1>
+      <p class="w-tag">Two kings stand ready on the board, waiting to test your tactics. What shall we call you?</p>
+      <div class="w-form">
+        <input id="nameInput" class="w-input" type="text" maxlength="24" placeholder="Enter your name" autocomplete="off" aria-label="Your name" />
+        <button id="btnStart" class="w-btn">Begin Training ›</button>
+      </div>
+      <p class="w-hint">Your name will appear above your puzzles. You can change it anytime.</p>
+    </div>
+  </div>
+
   <header class="app">
     <h1>Chess Puzzle Trainer</h1>
     <div class="sub">Sharpen your tactics — 60 hand-verified forced-mate puzzles</div>
     <div class="rule"></div>
+    <div id="greeting" class="greeting" title="Click to change your name" style="display:none;"></div>
   </header>
 
   <div class="wrap">
@@ -4113,6 +4189,9 @@ document.getElementById("btnRestart").addEventListener("click",()=>{
   }
 });
 document.addEventListener("keydown",e=>{
+  const _w=document.getElementById("welcome");
+  if(_w && _w.style.display!=="none") return;
+  if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")) return;
   const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&k==="z"&&!e.shiftKey){ e.preventDefault(); undo(); }
   else if((e.ctrlKey||e.metaKey)&&(k==="y"||(k==="z"&&e.shiftKey))){ e.preventDefault(); redo(); }
@@ -4123,11 +4202,53 @@ document.addEventListener("keydown",e=>{
   else if(k==="r"){ loadPuzzleByIndex(state.index); }
 });
 
+/* ===== Welcome screen / player name ===== */
+const NAME_KEY="chessPuzzleTrainer.name";
+let playerName="";
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function showGreeting(){
+  const g=document.getElementById("greeting");
+  if(playerName){ g.style.display="inline-flex"; g.innerHTML='<span class="pawn">♟</span> '+escapeHtml(playerName)+' <span class="edit">✎</span>'; }
+  else g.style.display="none";
+}
+function openWelcome(prefill,isEdit){
+  const w=document.getElementById("welcome");
+  document.getElementById("kingWhite").innerHTML=PIECE_SVG.wK;
+  document.getElementById("kingBlack").innerHTML=PIECE_SVG.bK;
+  const inp=document.getElementById("nameInput");
+  inp.value=prefill||""; inp.classList.remove("err");
+  document.getElementById("btnStart").textContent=isEdit?"Save Name":"Begin Training ›";
+  document.querySelector(".w-title").textContent=isEdit?"Change Your Name":"Welcome, Challenger";
+  w.style.display="flex"; w.classList.remove("hide");
+  setTimeout(()=>inp.focus(),120);
+}
+function closeWelcome(){
+  const w=document.getElementById("welcome");
+  w.classList.add("hide");
+  setTimeout(()=>{ w.style.display="none"; w.classList.remove("hide"); },400);
+}
+function commitName(){
+  const inp=document.getElementById("nameInput");
+  const v=inp.value.trim();
+  if(!v){ inp.classList.add("err"); inp.focus(); return; }
+  playerName=v;
+  try{ localStorage.setItem(NAME_KEY,v); }catch(e){}
+  showGreeting(); closeWelcome();
+}
+document.getElementById("btnStart").addEventListener("click",commitName);
+document.getElementById("nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); commitName(); } });
+document.getElementById("nameInput").addEventListener("input",e=>e.target.classList.remove("err"));
+document.getElementById("greeting").addEventListener("click",()=>openWelcome(playerName,true));
+
 function boot(){
-  loadProgress(); highlightActiveFilter();
+  loadProgress();
+  try{ playerName=localStorage.getItem(NAME_KEY)||""; }catch(e){ playerName=""; }
+  highlightActiveFilter();
+  showGreeting();
   let startIdx=0; const list=filteredPuzzles();
   if(state.progress.currentPuzzleId!=null){ const i=list.findIndex(p=>p.id===state.progress.currentPuzzleId); if(i>=0) startIdx=i; }
   loadPuzzleByIndex(startIdx);
+  if(!playerName) openWelcome("",false);
 }
 boot();
 </script>
